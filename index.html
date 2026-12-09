@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI로컬랩 — 챗GPT·제미나이에 우리 가게가 나오는지 실측 진단</title>
+<meta name="description" content="손님이 챗GPT·제미나이에 '○○동 카페 추천해 줘'라고 물을 때 우리 가게가 추천되는지 실제로 점검합니다. 질문 12개를 두 AI에 직접 물어 노출 점수·순위·경쟁 가게·개선안을 PDF 리포트로 드립니다. 무료 3줄 진단 신청.">
+<meta name="keywords" content="AI 검색 최적화, AEO, GEO, 챗GPT 추천, 제미나이 추천, 소상공인 마케팅, 네이버 플레이스, AI 노출 점검, 동네 가게 마케팅">
+<meta name="author" content="AI로컬랩">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://phappyj.github.io/ai-local-lab/">
+<meta name="theme-color" content="#f7f5f0">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI로컬랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사장님 가게, 챗GPT와 제미나이에서 추천되고 있나요? | AI로컬랩">
+<meta property="og:description" content="질문 12개를 챗GPT·제미나이에 직접 물어보고, 우리 가게가 나오는지·몇 번째인지·왜 빠지는지를 정리해 드립니다. 무료 3줄 진단 신청.">
+<meta property="og:url" content="https://phappyj.github.io/ai-local-lab/">
+<meta property="og:image" content="https://phappyj.github.io/ai-local-lab/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사장님 가게, 챗GPT와 제미나이에서 추천되고 있나요? | AI로컬랩">
+<meta name="twitter:description" content="AI 검색 노출을 실제로 측정합니다. 질문 12개 × 챗GPT·제미나이 → 노출 점수·순위·개선안 PDF 리포트.">
+<meta name="twitter:image" content="https://phappyj.github.io/ai-local-lab/assets/og-image.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://phappyj.github.io/ai-local-lab/#business",
+      "name": "AI로컬랩",
+      "alternateName": "AI Local Lab",
+      "url": "https://phappyj.github.io/ai-local-lab/",
+      "description": "동네 가게·소상공인을 위해 챗GPT·제미나이 등 AI 검색에서의 노출을 실제로 측정하고, 순위·경쟁 가게·참고 사이트·개선안을 PDF 리포트로 정리하는 AI 검색 최적화(AEO·GEO) 점검 서비스입니다.",
+      "serviceType": "AI 검색 노출 점검 (AEO·GEO)",
+      "areaServed": { "@type": "Country", "name": "대한민국" },
+      "availableLanguage": "ko",
+      "knowsAbout": ["AI 검색 최적화", "AEO", "GEO", "챗GPT 추천 노출", "제미나이 추천 노출", "네이버 플레이스", "구글 비즈니스 프로필"],
+      "sameAs": ["https://kmong.com/@AI로컬랩"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "AI 노출 점검 패키지",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "STANDARD — AI 노출 진단 리포트",
+            "price": "39000",
+            "priceCurrency": "KRW",
+            "description": "손님이 물어볼 만한 질문 12개를 챗GPT·제미나이에 직접 물어본 진단 리포트(PDF). 작업일 2일, 수정 1회.",
+            "itemOffered": { "@type": "Service", "name": "AI 노출 진단 리포트" }
+          },
+          {
+            "@type": "Offer",
+            "name": "DELUXE — 진단 + 개선 키트",
+            "price": "79000",
+            "priceCurrency": "KRW",
+            "description": "STANDARD에 AI용 소개문, 자주 묻는 질문 초안, 홈페이지용 구조화 데이터 코드, 등록 체크리스트를 더합니다. 작업일 3일, 수정 1회.",
+            "itemOffered": { "@type": "Service", "name": "AI 노출 진단 + 개선 키트" }
+          },
+          {
+            "@type": "Offer",
+            "name": "PREMIUM — 4주 관리",
+            "price": "149000",
+            "priceCurrency": "KRW",
+            "description": "DELUXE에 4주 동안 매주 같은 질문으로 다시 점검하고 주간 변화 리포트를 더합니다. 28일, 수정 2회.",
+            "itemOffered": { "@type": "Service", "name": "AI 노출 4주 관리" }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://phappyj.github.io/ai-local-lab/#website",
+      "url": "https://phappyj.github.io/ai-local-lab/",
+      "name": "AI로컬랩",
+      "inLanguage": "ko",
+      "publisher": { "@id": "https://phappyj.github.io/ai-local-lab/#business" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://phappyj.github.io/ai-local-lab/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "결과가 매번 달라지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AI 답변은 조금씩 달라질 수 있습니다. 그래서 같은 질문 12개로 측정하고, PREMIUM에서는 매주 같은 질문으로 다시 재서 흐름을 보여 드립니다. 지난 점검과 10점 안쪽 차이는 '비슷함'으로 표시합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "상위 노출을 보장하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "보장하지 않습니다. 현재 상태를 정확히 진단하고, 근거와 함께 개선 방법을 드리는 서비스입니다. AI 답변은 질문 시점과 사용 환경에 따라 달라지기 때문에 노출이나 순위를 약속드리지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "네이버 AI 브리핑도 점검하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 상품은 챗GPT와 제미나이를 점검합니다. 네이버는 리포트의 개선할 점(정보 통일, 플레이스 정보 정리 등)에 함께 반영합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "홈페이지가 없어도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 홈페이지가 없으면 리포트에서 AI가 읽을 수 있는 페이지를 만드는 방법을 우선순위로 안내해 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "작업 기간은 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "정보를 모두 받은 날부터 STANDARD 2일, DELUXE 3일입니다. PREMIUM은 첫 리포트 후 4주 동안 매주 보내 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 업종이 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "동네 손님이 중요한 가게라면 대부분 가능합니다. 필라테스·헬스·학원·인테리어·미용·카페·음식점·이사·사진관 등입니다. 병원·의원·약국·법률 업종은 광고 관련 규정이 있어 받지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "결제는 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "무료 3줄 진단을 먼저 받으신 뒤, 필요하실 때 크몽 안전결제로 패키지를 진행하실 수 있습니다. 신청 폼에서 희망 패키지를 남겨 주시면 진행 방법을 안내해 드립니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="AI로컬랩 홈">
+      <span class="mark" aria-hidden="true">AL</span>
+      <span>AI로컬랩</span>
+    </a>
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="#why">왜 필요한가</a>
+      <a href="#result">무엇을 받나요</a>
+      <a href="#sample">샘플 리포트</a>
+      <a href="#pricing">패키지</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-small" href="#apply">무료 진단 신청</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">AI 검색 노출 점검 · AEO / GEO</span>
+        <h1>사장님 가게,<br>챗GPT와 제미나이에서<br><em>추천되고 있나요?</em></h1>
+        <p class="lead">
+          손님은 이제 검색창 대신 AI에게 묻습니다. <strong>“길음동 카페 추천해 줘”</strong>라고 물었을 때
+          AI가 답하는 목록에 우리 가게가 있는지, 몇 번째로 나오는지, 왜 빠지는지를
+          <strong>실제로 물어보고</strong> 정리해 드립니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apply">무료 3줄 진단 신청</a>
+          <a class="btn btn-ghost" href="#pricing">패키지 · 가격 보기</a>
+        </div>
+        <div class="hero-meta">
+          <span>질문 12개 × 챗GPT·제미나이 실측</span>
+          <span>영업일 2일 PDF 리포트</span>
+          <span>보장 대신 근거</span>
+        </div>
+      </div>
+
+      <aside class="measure" aria-label="실제 점검 결과 예시">
+        <div class="measure-top">
+          <div>
+            <div class="k">실측 점검 결과</div>
+            <div class="who">서울 성북구 · 동네 카페 <span style="font-weight:500;color:var(--ink-3)">(업체명 비공개)</span></div>
+          </div>
+          <div class="when">2026.12.08</div>
+        </div>
+
+        <div class="eng">
+          <div class="eng-row">
+            <span class="eng-name">챗GPT</span>
+            <span class="eng-fig">10개 질문 중 <b>5개</b> 노출 · 평균 <b>1.8위</b> · <b>44점</b></span>
+          </div>
+          <div class="bar"><i style="width:50%"></i></div>
+        </div>
+
+        <div class="eng">
+          <div class="eng-row">
+            <span class="eng-name">제미나이</span>
+            <span class="eng-fig">10개 질문 중 <b>7개</b> 노출 · 평균 <b>2.9위</b> · <b>50점</b></span>
+          </div>
+          <div class="bar alt"><i style="width:70%"></i></div>
+        </div>
+
+        <div class="measure-score">
+          <div>
+            <div class="score-label">AI 노출 점수</div>
+            <div class="score-num">47<small> / 100</small></div>
+          </div>
+          <span class="chip">보통 · 추천 질문 20번 중 12번 노출</span>
+        </div>
+        <p class="measure-foot">
+          같은 질문이라도 AI 답변은 조금씩 달라집니다. 그래서 한 번의 결과가 아니라 질문별 결과표와 원문을 함께 드립니다.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">왜 지금인가</span>
+        <h2>네이버 지도만 챙기던 시절의 마케팅은<br>서서히 끝나가고 있습니다</h2>
+        <p class="sub">
+          지도 앱에서 순위를 올리던 일은 여전히 중요합니다. 그런데 손님이 <strong>“어디가 좋아?”</strong>라고 묻는 상대가
+          지도에서 AI로 옮겨가고 있습니다. AI는 지도 순위가 아니라, 웹에서 읽은 정보로 답합니다.
+        </p>
+      </div>
+
+      <div class="shift">
+        <article class="shift-card">
+          <div class="num">01</div>
+          <h3>손님이 묻는 곳이 바뀌었습니다</h3>
+          <p>“망원동 필라테스 추천해 줘”, “길음역 근처 조용한 카페 알려 줘”. 검색창에 단어를 넣는 대신, 대화하듯 묻고 추천 목록을 받습니다.</p>
+        </article>
+        <article class="shift-card">
+          <div class="num">02</div>
+          <h3>AI는 웹에서 읽은 것으로 답합니다</h3>
+          <p>실측에서 AI가 답할 때 가장 많이 인용한 곳은 블로그·맛집 리뷰·지역 커뮤니티였습니다. 홈페이지·플레이스·블로그 정보가 흩어져 있거나 오래되면 답에 반영되지 않습니다.</p>
+        </article>
+        <article class="shift-card">
+          <div class="num">03</div>
+          <h3>목록에 없으면, 없는 가게입니다</h3>
+          <p>AI는 보통 3~5곳만 추천합니다. 그 안에 없으면 손님은 우리 가게 이름을 아예 보지 못합니다. 광고비를 쓰기 전에 확인해야 할 부분입니다.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <span class="tag">실측 사례</span>
+        <p>
+          같은 이름의 <strong>다른 지역 가게를 우리 가게라고 설명한 답변</strong>이 나온 적이 있습니다.
+          이름만 넣어 물었을 때 AI가 다른 곳을 섞어 답하면, 손님은 그 정보를 우리 가게 정보로 받아들입니다.
+          리포트는 이런 경우를 <strong>‘다른 곳과 혼동·섞임’</strong>으로 표시하고 가장 먼저 고칠 일로 올립니다.
+        </p>
+      </div>
+
+      <div class="evidence">
+        <div class="ev-card">
+          <h3>AI가 실제로 참고한 사이트</h3>
+          <p class="cap">서울 성북구 동네 카페 1곳 · 2026.12.08 실측 · 답변 20건에서 인용된 횟수</p>
+          <div class="ev-list" role="img" aria-label="tistory.com 12회, diningcode.com 11회, polle.com 8회, youtube.com 5회, daangn.com 4회, siksinhot.com 4회">
+            <div class="ev-item"><span class="site">tistory.com</span><span class="track"><i style="width:100%"></i></span><span class="n">12</span></div>
+            <div class="ev-item"><span class="site">diningcode.com</span><span class="track"><i style="width:92%"></i></span><span class="n">11</span></div>
+            <div class="ev-item"><span class="site">polle.com</span><span class="track"><i style="width:67%"></i></span><span class="n">8</span></div>
+            <div class="ev-item"><span class="site">youtube.com</span><span class="track"><i style="width:42%"></i></span><span class="n">5</span></div>
+            <div class="ev-item"><span class="site">daangn.com</span><span class="track"><i style="width:33%"></i></span><span class="n">4</span></div>
+            <div class="ev-item"><span class="site">siksinhot.com</span><span class="track"><i style="width:33%"></i></span><span class="n">4</span></div>
+          </div>
+        </div>
+        <div class="ev-card">
+          <h3>같은 질문, 두 AI의 답은 다릅니다</h3>
+          <p class="cap">위 실측에서 “길음동 카페 추천해 줘”에 대한 노출 결과</p>
+          <div class="ev-list" role="img" aria-label="길음동 카페 추천 질문에서 챗GPT 2위, 제미나이 4위로 노출">
+            <div class="ev-item"><span class="site">이 질문에서 우리 가게</span><span class="track"><i style="width:85%"></i></span><span class="n">챗GPT 2위</span></div>
+            <div class="ev-item"><span class="site">길음역 근처 조용한 카페</span><span class="track"><i style="width:42%"></i></span><span class="n">제미나이 2위</span></div>
+            <div class="ev-item"><span class="site">길음동 작업하기 좋은 카페</span><span class="track"><i style="width:100%"></i></span><span class="n">1위 · 1위</span></div>
+            <div class="ev-item"><span class="site">길음동 베이커리 카페</span><span class="track"><i style="width:0%"></i></span><span class="n">미노출</span></div>
+          </div>
+          <p class="cap" style="margin-top:16px">
+            한 AI에서 잘 나온다고 다른 AI에서도 나오는 것은 아닙니다. 그래서 두 곳을 따로 재고, 어디를 먼저 손봐야 하는지 나눠서 알려 드립니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="section" id="result">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">무엇을 받나요</span>
+        <h2>점수 하나가 아니라,<br>바로 고칠 수 있는 순서까지</h2>
+        <p class="sub">
+          리포트는 읽고 끝나는 문서가 아니라, 다음 주에 할 일을 정하는 문서입니다.
+          아래 여섯 가지를 한 장에 정리해 드립니다.
+        </p>
+      </div>
+
+      <div class="checks">
+        <article class="check">
+          <div class="ic">01</div>
+          <h3>AI 노출 점수 (0~100)</h3>
+          <p>추천 질문에서 우리 가게가 몇 번째로 나왔는지를 점수로 바꿉니다. 1위 100점, 2위 85점, 3위 70점, 목록 밖 이름만 30점, 안 나오면 0점.</p>
+        </article>
+        <article class="check">
+          <div class="ic">02</div>
+          <h3>AI별 노출률과 평균 순위</h3>
+          <p>챗GPT와 제미나이를 따로 표시합니다. 어느 쪽에서 약한지, 오류는 없었는지 함께 적습니다.</p>
+        </article>
+        <article class="check">
+          <div class="ic">03</div>
+          <h3>질문별 결과표</h3>
+          <p>손님이 실제로 물어볼 질문 12개 × 2개 AI. 각 칸에 순위·미노출·이름 질문 결과를 표로 정리합니다.</p>
+        </article>
+        <article class="check">
+          <div class="ic">04</div>
+          <h3>AI가 우리 가게를 설명한 문장</h3>
+          <p>AI가 알고 있는 우리 가게 정보가 맞는지 확인합니다. 틀린 정보, 이름이 같은 다른 가게와 섞인 경우를 짚어 드립니다.</p>
+        </article>
+        <article class="check">
+          <div class="ic">05</div>
+          <h3>함께 추천된 가게 · 참고 사이트</h3>
+          <p>같은 질문에서 대신 추천된 경쟁 가게와, AI가 출처로 쓴 사이트 목록을 횟수와 함께 보여 드립니다.</p>
+        </article>
+        <article class="check">
+          <div class="ic">06</div>
+          <h3>우선순위가 정해진 개선안</h3>
+          <p>“무엇을, 왜, 어떻게” 순서로 정리합니다. DELUXE 이상은 소개문·FAQ 초안·구조화 데이터 코드까지 드립니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE -->
+  <section class="section" id="sample">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">샘플 리포트</span>
+        <h2>이런 문서를 받으시게 됩니다</h2>
+        <p class="sub">
+          가상의 업체로 만든 예시 리포트입니다. 실제 리포트는 사장님 가게 이름과 질문으로 채워집니다.
+        </p>
+      </div>
+
+      <div class="samples">
+        <figure class="sample">
+          <div class="sample-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="file">요약 · 점수와 먼저 할 일</span></div>
+          <img src="assets/report-summary.webp" width="1180" height="561" alt="리포트 요약 화면: AI 노출 점수 42점, 이름이 나온 횟수 9/20번, 평균 순위 1.7위, 지난 점검 대비 상승 21점과 먼저 할 일 3가지" loading="lazy">
+          <figcaption>첫 장에서 점수와 지난 점검 대비 변화, 먼저 할 일 세 가지를 봅니다.</figcaption>
+        </figure>
+
+        <figure class="sample">
+          <div class="sample-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="file">AI별 결과</span></div>
+          <img src="assets/report-engines.webp" width="1180" height="408" alt="AI별 결과 화면: 챗GPT 20퍼센트, 제미나이 70퍼센트 노출과 AI별 점수 표" loading="lazy">
+          <figcaption>AI 두 곳을 따로 잽니다. 어느 쪽이 약한지 바로 보입니다.</figcaption>
+        </figure>
+
+        <figure class="sample">
+          <div class="sample-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="file">질문별 결과</span></div>
+          <img src="assets/report-questions.webp" width="1180" height="925" alt="질문별 결과 화면: 추천 질문 12개에 대해 챗GPT와 제미나이의 순위, 미노출, 이름 질문 결과를 표로 정리" loading="lazy">
+          <figcaption>어떤 질문에서 나오고, 어떤 질문에서 빠지는지 표로 확인합니다. 부록에 AI 답변 원문이 붙습니다.</figcaption>
+        </figure>
+      </div>
+      <p class="sample-note">※ 예시 리포트의 업체·질문·점수는 설명을 위해 만든 가상 데이터입니다. 실제 고객 결과는 허락 없이 공개하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">패키지</span>
+        <h2>진단만 필요하시면 진단만,<br>관리까지 필요하시면 관리까지</h2>
+        <p class="sub">
+          먼저 무료 3줄 진단으로 상태를 확인하시고, 필요할 때 패키지를 고르시면 됩니다.
+          모든 패키지는 질문 12개 × 챗GPT·제미나이 실측을 기본으로 합니다.
+        </p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <div class="name">STANDARD</div>
+          <h3>AI 노출 진단</h3>
+          <div class="price">39,000<span>원</span></div>
+          <div class="term">작업일 2일 · 수정 1회</div>
+          <ul>
+            <li class="on">질문 12개 × 챗GPT·제미나이 실측</li>
+            <li class="on">AI 노출 점수 · AI별 결과 · 질문별 결과표</li>
+            <li class="on">AI가 설명한 우리 가게 문장 점검</li>
+            <li class="on">경쟁 가게 · 참고 사이트 목록</li>
+            <li class="on">우선순위 개선안 + AI 답변 원문 부록</li>
+            <li class="on">PDF 리포트</li>
+          </ul>
+          <div class="plan-cta"><a class="btn btn-ghost" href="#apply" data-plan="STANDARD 39,000원">STANDARD 신청</a></div>
+        </article>
+
+        <article class="plan featured">
+          <span class="badge">추천</span>
+          <div class="name">DELUXE</div>
+          <h3>진단 + 개선 키트</h3>
+          <div class="price">79,000<span>원</span></div>
+          <div class="term">작업일 3일 · 수정 1회</div>
+          <ul>
+            <li class="on">STANDARD의 모든 항목</li>
+            <li class="on">AI가 읽기 좋은 소개문 초안</li>
+            <li class="on">자주 묻는 질문(FAQ) 초안</li>
+            <li class="on">홈페이지용 구조화 데이터(JSON-LD) 코드</li>
+            <li class="on">플레이스 · 블로그 등록 체크리스트</li>
+          </ul>
+          <div class="plan-cta"><a class="btn btn-primary" href="#apply" data-plan="DELUXE 79,000원">DELUXE 신청</a></div>
+        </article>
+
+        <article class="plan">
+          <div class="name">PREMIUM</div>
+          <h3>4주 관리</h3>
+          <div class="price">149,000<span>원</span></div>
+          <div class="term">28일 · 수정 2회</div>
+          <ul>
+            <li class="on">DELUXE의 모든 항목</li>
+            <li class="on">4주 동안 매주 같은 질문으로 재점검</li>
+            <li class="on">주간 변화 리포트 (점수 추이)</li>
+            <li class="on">개선 후 반영 여부 확인</li>
+            <li class="on">끝난 뒤 월간 관리로 이어가기 가능</li>
+          </ul>
+          <div class="plan-cta"><a class="btn btn-ghost" href="#apply" data-plan="PREMIUM 149,000원">PREMIUM 신청</a></div>
+        </article>
+      </div>
+      <p class="plan-foot">
+        결제는 크몽 안전결제로 진행할 수 있습니다. 무료 3줄 진단은 결제 없이 받아 보실 수 있고,
+        진행 여부는 그 결과를 보고 정하시면 됩니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">진행 순서</span>
+        <h2>신청부터 리포트까지, 네 단계</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="n">STEP 1</div>
+          <h3>신청</h3>
+          <p>아래 폼에 가게명·지역·업종과 연락받으실 곳을 남겨 주세요. 무료 진단은 결제가 없습니다.</p>
+        </article>
+        <article class="step">
+          <div class="n">STEP 2</div>
+          <h3>질문 확정</h3>
+          <p>업종과 동네에 맞춰 손님이 실제로 물어볼 질문 12개를 만들고, 빠진 정보가 있으면 한 번에 여쭙습니다.</p>
+        </article>
+        <article class="step">
+          <div class="n">STEP 3</div>
+          <h3>실측</h3>
+          <p>같은 질문을 챗GPT와 제미나이에 웹 검색을 켠 상태로 직접 물어봅니다. 답변은 원문 그대로 보관합니다.</p>
+        </article>
+        <article class="step">
+          <div class="n">STEP 4</div>
+          <h3>전달</h3>
+          <p>점수·순위·개선안을 정리한 PDF와 함께, 먼저 하실 일 세 가지를 메시지로 요약해 드립니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section class="section" id="promise">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">약속과 한계</span>
+        <h2>해 드리는 것과, 하지 않는 것</h2>
+        <p class="sub">
+          AI 노출은 AI가 정하는 영역이라 누구도 결과를 장담할 수 없습니다.
+          그래서 저희는 결과 대신 <strong>확인한 사실과 근거</strong>를 드립니다.
+        </p>
+      </div>
+
+      <div class="promise">
+        <div class="promise-col">
+          <h3>이렇게 합니다</h3>
+          <ul>
+            <li><span class="mk">✓</span><span><b>실측한 것만 씁니다.</b> 실제로 물어본 질문과 받은 답변만 리포트에 넣고, 모르는 정보는 ‘확인 필요’로 표시합니다.</span></li>
+            <li><span class="mk">✓</span><span><b>근거를 함께 드립니다.</b> 점수·순위 옆에 AI 답변 원문을 부록으로 붙여, 직접 확인하실 수 있게 합니다.</span></li>
+            <li><span class="mk">✓</span><span><b>변화를 숫자로 봅니다.</b> 같은 질문으로 다시 재서 오르내림을 비교합니다. 10점 안쪽 차이는 ‘비슷함’으로 표시합니다.</span></li>
+            <li><span class="mk">✓</span><span><b>연락처는 결과 전달에만 씁니다.</b> 신청하실 때 적어 주신 정보는 진단과 상담 목적으로만 쓰고, 끝나면 파기합니다.</span></li>
+          </ul>
+        </div>
+        <div class="promise-col no">
+          <h3>이렇게 하지 않습니다</h3>
+          <ul>
+            <li><span class="mk">—</span><span><b>순위·노출을 보장하지 않습니다.</b> “1위 보장”, “100% 노출” 같은 말은 쓰지 않습니다.</span></li>
+            <li><span class="mk">—</span><span><b>후기를 만들지 않습니다.</b> 대가를 주고 받은 후기는 그 사실을 밝혀야 하며, 저희는 대신 써 드리지 않습니다.</span></li>
+            <li><span class="mk">—</span><span><b>병원·의원·약국·법률 업종은 받지 않습니다.</b> 광고 관련 규정이 있는 업종입니다.</span></li>
+            <li><span class="mk">—</span><span><b>홈페이지 수정·등록 대행은 포함하지 않습니다.</b> 개선 자료를 드리고, 필요하시면 따로 상담합니다.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2>신청 전에 확인해 보세요</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>결과가 매번 달라지나요?</summary>
+          <div class="a">AI 답변은 조금씩 달라질 수 있습니다. 그래서 같은 질문 12개로 측정하고, PREMIUM에서는 매주 같은 질문으로 다시 재서 흐름을 보여 드립니다. 지난 점검과 10점 안쪽 차이는 ‘비슷함’으로 표시합니다.</div>
+        </details>
+        <details>
+          <summary>상위 노출을 보장하나요?</summary>
+          <div class="a">보장하지 않습니다. 현재 상태를 정확히 진단하고, 근거와 함께 개선 방법을 드리는 서비스입니다. AI 답변은 질문 시점과 사용 환경에 따라 달라지기 때문에 노출이나 순위를 약속드리지 않습니다.</div>
+        </details>
+        <details>
+          <summary>네이버 AI 브리핑도 점검하나요?</summary>
+          <div class="a">이 상품은 챗GPT와 제미나이를 점검합니다. 네이버는 리포트의 개선할 점(정보 통일, 플레이스 정보 정리 등)에 함께 반영합니다.</div>
+        </details>
+        <details>
+          <summary>홈페이지가 없어도 되나요?</summary>
+          <div class="a">됩니다. 홈페이지가 없으면 리포트에서 AI가 읽을 수 있는 페이지를 만드는 방법을 우선순위로 안내해 드립니다.</div>
+        </details>
+        <details>
+          <summary>작업 기간은 어떻게 되나요?</summary>
+          <div class="a">정보를 모두 받은 날부터 STANDARD 2일, DELUXE 3일입니다. PREMIUM은 첫 리포트 후 4주 동안 매주 보내 드립니다.</div>
+        </details>
+        <details>
+          <summary>어떤 업종이 받을 수 있나요?</summary>
+          <div class="a">동네 손님이 중요한 가게라면 대부분 가능합니다. 필라테스·헬스·학원·인테리어·미용·카페·음식점·이사·사진관 등입니다. 병원·의원·약국·법률 업종은 광고 관련 규정이 있어 받지 않습니다.</div>
+        </details>
+        <details>
+          <summary>결제는 어떻게 하나요?</summary>
+          <div class="a">무료 3줄 진단을 먼저 받으신 뒤, 필요하실 때 크몽 안전결제로 패키지를 진행하실 수 있습니다. 신청 폼에서 희망 패키지를 남겨 주시면 진행 방법을 안내해 드립니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section class="section apply" id="apply">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">신청</span>
+        <h2>무료 3줄 진단부터 받아 보세요</h2>
+        <p class="sub">
+          가게명·지역·업종을 남겨 주시면, 손님이 물어볼 만한 대표 질문 3개를 챗GPT와 제미나이에 직접 물어보고
+          <strong>세 줄로 결과</strong>를 보내 드립니다. 결제는 없습니다.
+        </p>
+      </div>
+
+      <div class="apply-grid">
+        <form class="form-card" id="apply-form" novalidate>
+          <h3>신청서</h3>
+          <p class="hint">영업일 1~2일 안에 남겨 주신 연락처로 회신드립니다. 급하시면 크몽 메시지를 이용해 주세요.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="shop">가게명<span class="req">*</span></label>
+              <input id="shop" name="가게명" type="text" required placeholder="예: 길음동 ○○커피" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="industry">업종<span class="req">*</span></label>
+              <input id="industry" name="업종" type="text" required placeholder="예: 카페, 필라테스, 인테리어" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="area">지역 <span class="help">(동까지)</span><span class="req">*</span></label>
+              <input id="area" name="지역" type="text" required placeholder="예: 서울 성북구 길음동" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="package">희망 패키지</label>
+              <select id="package" name="희망패키지">
+                <option value="무료 3줄 진단 (0원)">무료 3줄 진단 (0원)</option>
+                <option value="STANDARD 39,000원">STANDARD · 39,000원</option>
+                <option value="DELUXE 79,000원">DELUXE · 79,000원</option>
+                <option value="PREMIUM 149,000원">PREMIUM · 149,000원</option>
+                <option value="상담 후 결정">상담 후 결정</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="links">네이버 플레이스 · 인스타그램 · 홈페이지 주소 <span class="help">(있는 것만)</span></label>
+              <input id="links" name="링크" type="text" placeholder="예: 네이버 플레이스 주소, 인스타 계정" autocomplete="off">
+            </div>
+            <div class="field full">
+              <label for="contact">연락받으실 이메일 또는 카카오톡 ID<span class="req">*</span></label>
+              <input id="contact" name="연락처" type="text" required placeholder="예: hello@example.com / 카톡 ID" autocomplete="email">
+            </div>
+            <div class="field full">
+              <label for="message">궁금한 점 <span class="help">(선택)</span></label>
+              <textarea id="message" name="문의내용" placeholder="예: 경쟁 가게는 AI에 나오는데 저희는 안 나오는 것 같아요."></textarea>
+            </div>
+          </div>
+
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="consent" for="consent">
+            <input id="consent" name="동의" type="checkbox" required>
+            <span>진단 결과 전달과 상담을 위한 <a href="privacy.html" target="_blank" rel="noopener">개인정보 수집·이용</a>에 동의합니다. (수집 항목: 가게명·지역·업종·연락처 / 보관: 결과 전달 후 파기)</span>
+          </label>
+
+          <div class="submit-row">
+            <button class="btn btn-primary" type="submit" id="submit-btn">무료 진단 신청하기</button>
+          </div>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+
+          <div class="success" id="form-success" tabindex="-1">
+            <h4>신청이 접수되었습니다.</h4>
+            <p>남겨 주신 연락처로 영업일 1~2일 안에 진단 결과와 진행 방법을 보내 드립니다. 감사합니다.</p>
+            <p class="small" style="margin-top:10px">바로 안전결제로 진행하고 싶으시면 <a href="https://kmong.com/@AI로컬랩" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">크몽 프로필</a>에서 패키지를 선택하실 수 있습니다.</p>
+          </div>
+          <noscript><p class="small" style="margin-top:14px">브라우저에서 자바스크립트를 켜 주시면 신청서를 보낼 수 있습니다. 어려우시면 <a href="https://kmong.com/@AI로컬랩" style="color:var(--accent)">크몽 메시지</a>로 문의해 주세요.</p></noscript>
+        </form>
+
+        <aside>
+          <div class="side-card">
+            <h3>크몽에서 안전결제하기</h3>
+            <p>크몽 안전결제를 선호하시면 프로필에서 패키지를 선택해 주세요. 결제·환불 절차가 크몽 기준으로 진행됩니다.</p>
+            <a class="btn btn-ghost" href="https://kmong.com/@AI로컬랩" target="_blank" rel="noopener">크몽에서 안전결제하기 (AI로컬랩)</a>
+          </div>
+          <div class="side-card">
+            <h3>무료 진단에서 받는 것</h3>
+            <ul class="side-list">
+              <li>대표 질문 3개를 챗GPT·제미나이에 직접 질문</li>
+              <li>우리 가게 노출 여부·순위 3줄 요약</li>
+              <li>먼저 손보면 좋은 한 가지</li>
+            </ul>
+            <p class="small" style="margin-top:14px">질문 12개 전체 점검과 개선안은 유료 패키지에서 진행합니다.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><span class="mark" aria-hidden="true">AL</span>AI로컬랩</div>
+        <p class="foot-note">
+          동네 가게의 AI 검색 노출을 실측하는 서비스입니다. 챗GPT·제미나이는 각 회사의 상표이며,
+          이 서비스는 각 회사와 제휴 관계가 없습니다. 노출·순위를 보장하지 않습니다.
+        </p>
+      </div>
+      <div class="foot-links">
+        <a href="#why">서비스 소개</a>
+        <a href="#pricing">패키지</a>
+        <a href="#faq">FAQ</a>
+        <a href="#apply">신청</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="https://kmong.com/@AI로컬랩" target="_blank" rel="noopener">크몽</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 AI로컬랩. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-primary" href="#apply">무료 3줄 진단 신청</a>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
